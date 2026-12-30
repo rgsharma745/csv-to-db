@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "**/pom.xml",
+        ".github/workflows/maven.yml"
+      ],
+      "matchStrings": [
+        "<(?:java\\.version|sonar\\.java\\.source)>(?<currentValue>\\d+)</(?:java\\.version|sonar\\.java\\.source)>",
+        "java:\\s*\\[\\s*'(?<currentValue>\\d+)'\\s*\\]"
+      ],
+      "depNameTemplate": "java",
+      "packageNameTemplate": "java",
+      "datasourceTemplate": "java-version"
+    }
   ]
 }
