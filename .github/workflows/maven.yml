@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ '25' ]
+        java: [ '27' ]
         distribution: ['temurin']
     steps:
     - uses: actions/checkout@v7
